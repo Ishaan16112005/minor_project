@@ -1,0 +1,83 @@
+# Description: Configuration for the RV32IM Core
+
+top_module: hart_core_top
+description: "RV32I RISC-V Core with Hardware Multi-Threading and Custom MAC Accelerator Interface"
+
+# Filelists (also in rtl/files.f, which the Makefile uses)
+filelists:
+  - name: pe_array
+    description: "4x4 weight-stationary systolic PE array (PE -> 2x2 -> 4x4)"
+    base_dir: "rtl/mac_unit"
+    files:
+      - pe.sv
+      - 2_2_pe.sv
+      - 4_4_pe.sv
+
+  - name: mac_unit
+    description: "MAC accelerator: command controller + 4x4 PE array"
+    base_dir: "rtl/mac_unit"
+    files:
+      - mac_rx_ctrl.sv
+      - mac_unit_top.sv
+
+  - name: rv32im_core
+    description: "5-stage RV32I core with custom-0 (MAC) and custom-1 (VPU) instructions"
+    base_dir: "rtl/rv32im_core"
+    files:
+      - pc.v
+      - pc_incr.v
+      - pc_mux.v
+      - fetch_block.v
+      - fd_reg.v
+      - Decoder.v
+      - regfile.v
+      - decode_block.v
+      - de_reg.v
+      - src_mux.v
+      - alusrc_bmux.v
+      - alu_ctrl.v
+      - alu.v
+      - vpu.v
+      - jubr_ctrl.v
+      - pc_adder.v
+      - excute_block.v
+      - em_reg.v
+      - lsu.v
+      - mem_sign_extend.v
+      - memory_block.v
+      - mw_reg.v
+      - write_back_mux.v
+      - hazard_unit.v
+      - core_top.v
+      - hart_core_top.v
+
+# Clock and Reset
+clock_primary: clk_i
+reset_primary: rst_n_i
+
+# Interfaces
+bus_interfaces:
+  - name: instruction_memory
+    interface_type: sram_like
+    is_primary: true
+    data_width: 32
+    address_width: 32
+
+  - name: data_memory
+    interface_type: sram_like
+    is_primary: false
+    data_width: 32
+    address_width: 32
+
+# Interrupts
+interrupts:
+  - name: irq_i
+    width: 1
+    description: "External interrupt request for the HART"
+
+# Defines (Dependencies and Macros)
+defines:
+  - name: RVFI_DEBUG
+    description: "RISC-V Formal Interface (RVFI) debug port enable macro. When defined, it exposes rvfi_* trace signals from the core."
+    files:
+      - "rtl/rv32im_core/core_top.v"
