@@ -1,0 +1,90 @@
+Command: /tmp/claude-1032/-home-24bec007-Accel-minor/93e0531f-0512-4bbd-bf98-5ff5763da8e2/scratchpad/orig/r_core_irq_dense_test_seed1/../simv +UVM_TESTNAME=core_irq_dense_test +ntb_random_seed=1 -l /home/24bec007/Accel/minor/minor_project/verif/docs/logs/before_fix/core_irq_dense_test_seed1.log
+Chronologic VCS simulator copyright 1991-2025
+Contains Synopsys proprietary information.
+Compiler version X-2025.06-SP1_Full64; Runtime version X-2025.06-SP1_Full64;  Dec  1 23:22 2026
+UVM_INFO /nfsTOOLS/synopsys/vcs/X-2025.06-SP1/etc/uvm-1.2/base/uvm_root.svh(407) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2.Synopsys
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+  See http://www.eda.org/svdb/view.php?id=3313 for more details.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+  See http://www.eda.org/svdb/view.php?id=3770 for more details.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO @ 0: reporter [RNTST] Running test core_irq_dense_test...
+UVM_INFO verif/core/seq/core_seq_lib.sv(267) @ 0: reporter [GEN] hart0 program: 478 instructions at 00000000
+UVM_INFO verif/core/seq/core_seq_lib.sv(281) @ 0: reporter [GEN] ISR: 20 instructions at 00002000
+UVM_INFO verif/core/tests/core_test_lib.sv(49) @ 0: uvm_test_top [CFG] i_wait=20% d_wait=20% irq=1 pc_base=00000000 isr_base=00002000
+UVM_INFO verif/core/env/core_pkg.sv(546) @ 55000: uvm_test_top.env.sb [SB] reset released: ISS synchronised (pc0=00000000 isr=00002000)
+UVM_ERROR verif/core/env/core_pkg.sv(555) @ 715000: uvm_test_top.env.sb [SB_MISMATCH] hart0 PC discontinuity: retired pc 00002038, ISS expected 00000040 (instruction lost or executed twice/wrongly)
+    retired: #31 h0 pc=00002038 30200073 mret                         rd=x0  00000000 mem=00000000/0000/00000000
+    recent retirements:
+      #23 h1 pc=00002018 7ffd0613 addi x12,x26,2047            rd=x12<=000007ff mem=000007ff/0000/00000000
+      #24 h1 pc=0000201c 40565d13 srai x26,x12,5               rd=x26<=0000003f mem=0000003f/0000/00000000
+      #25 h1 pc=00002020 00c0006f jal x0,12                    rd=x0<=00002024 mem=00000000/0000/00000000
+      #27 h1 pc=0000202c 2cd83313 sltiu x6,x16,717             rd=x6<=00000001 mem=00000001/0000/00000000
+      #28 h1 pc=00002030 00be3733 sltu x14,x28,x11             rd=x14<=00000000 mem=00000000/0000/00000000
+      #29 h1 pc=00002034 00676263 bltu x14,x6,4                rd=x0  00002038 mem=00000001/0000/00000000
+UVM_ERROR verif/core/env/core_pkg.sv(555) @ 825000: uvm_test_top.env.sb [SB_MISMATCH] hart1 PC discontinuity: retired pc 00002000, ISS expected 00002038 (instruction lost or executed twice/wrongly)
+    retired: #38 h1 pc=00002000 00005fb7 lui x31,0x5                  rd=x31<=00005000 mem=00000000/0000/00000000
+    recent retirements:
+      #31 h0 pc=00002038 30200073 mret                         rd=x0  00000000 mem=00000000/0000/00000000
+      #32 h0 pc=0000203c 00108093 addi x1,x1,1                 rd=x1<=00000000 mem=00000000/0000/00000000
+      #33 h0 pc=00002040 00108093 addi x1,x1,1                 rd=x1<=00000001 mem=00000001/0000/00000000
+      #34 h0 pc=00002044 00108093 addi x1,x1,1                 rd=x1<=00000002 mem=00000002/0000/00000000
+      #35 h0 pc=00002048 00108093 addi x1,x1,1                 rd=x1<=00000003 mem=00000003/0000/00000000
+      #36 h0 pc=0000204c 0000006f jal x0,0                     rd=x0<=00002050 mem=00000000/0000/00000000
+UVM_ERROR verif/core/env/core_pkg.sv(555) @ 1095000: uvm_test_top.env.sb [SB_MISMATCH] hart1 PC discontinuity: retired pc 0000204c, ISS expected 00002038 (instruction lost or executed twice/wrongly)
+    retired: #54 h1 pc=0000204c 0000006f jal x0,0                     rd=x0<=00002050 mem=00000000/0000/00000000
+    recent retirements:
+      #45 h1 pc=0000201c 40565d13 srai x26,x12,5               rd=x26<=00000041 mem=00000041/0000/00000000
+      #46 h1 pc=00002020 00c0006f jal x0,12                    rd=x0<=00002024 mem=00000000/0000/00000000
+      #48 h1 pc=0000202c 2cd83313 sltiu x6,x16,717             rd=x6<=00000001 mem=00000001/0000/00000000
+      #49 h1 pc=00002030 00be3733 sltu x14,x28,x11             rd=x14<=00000000 mem=00000000/0000/00000000
+      #50 h1 pc=00002034 00676263 bltu x14,x6,4                rd=x0  00002038 mem=00000001/0000/00000000
+      #52 h0 pc=0000204c 0000006f jal x0,0                     rd=x0<=00002050 mem=00000000/0000/00000000
+UVM_ERROR verif/core/tests/core_test_lib.sv(85) @ 2000045000: uvm_test_top [TIMEOUT] program did not write TOHOST within 200000 cycles
+UVM_ERROR verif/core/env/core_pkg.sv(635) @ 2000345000: uvm_test_top.env.sb [SB] the TOHOST store was never retired
+UVM_INFO verif/core/env/core_pkg.sv(639) @ 2000345000: uvm_test_top.env.sb [SB] retired hart0=23 hart1=42719, ISS mismatches=3, resyncs=1
+UVM_INFO verif/core/tests/core_test_lib.sv(103) @ 2000345000: uvm_test_top [RESULT] *** TEST FAILED (5 errors) ***
+UVM_INFO /nfsTOOLS/synopsys/vcs/X-2025.06-SP1/etc/uvm-1.2/base/uvm_report_server.svh(904) @ 2000345000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    8
+UVM_WARNING :    0
+UVM_ERROR :    5
+UVM_FATAL :    0
+** Report counts by id
+[CFG]     1
+[GEN]     2
+[RESULT]     1
+[RNTST]     1
+[SB]     3
+[SB_MISMATCH]     3
+[TIMEOUT]     1
+[UVM/RELNOTES]     1
+
+$finish called from file "/nfsTOOLS/synopsys/vcs/X-2025.06-SP1/etc/uvm-1.2/base/uvm_root.svh", line 532.
+$finish at simulation time           2000345000
+"verif/mac/tb/mac_sva.sv", 67: core_tb_top.dut.u_mac_unit.u_mac_rx_ctrl.u_mac_sva.c_go, 200034 attempts, 0 match
+"verif/mac/tb/mac_sva.sv", 69: core_tb_top.dut.u_mac_unit.u_mac_rx_ctrl.u_mac_sva.c_cmd_busy, 200034 attempts, 0 match
+"verif/mac/tb/mac_sva.sv", 70: core_tb_top.dut.u_mac_unit.u_mac_rx_ctrl.u_mac_sva.c_stat_busy, 200034 attempts, 0 match
+"verif/mac/tb/mac_sva.sv", 68: core_tb_top.dut.u_mac_unit.u_mac_rx_ctrl.u_mac_sva.c_go_b2b, 200034 attempts, 0 match
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 2000345000 ps
+CPU Time:      2.450 seconds;       Data structure size:   0.4Mb
+Tue Dec  1 23:22:13 2026

@@ -1,0 +1,238 @@
+Command: /tmp/claude-1032/-home-24bec007-Accel-minor/93e0531f-0512-4bbd-bf98-5ff5763da8e2/scratchpad/orig/r_core_irq_test_seed2/../simv +UVM_TESTNAME=core_irq_test +ntb_random_seed=2 -l /home/24bec007/Accel/minor/minor_project/verif/docs/logs/before_fix/core_irq_test_seed2.log
+Chronologic VCS simulator copyright 1991-2025
+Contains Synopsys proprietary information.
+Compiler version X-2025.06-SP1_Full64; Runtime version X-2025.06-SP1_Full64;  Dec  1 23:22 2026
+UVM_INFO /nfsTOOLS/synopsys/vcs/X-2025.06-SP1/etc/uvm-1.2/base/uvm_root.svh(407) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2.Synopsys
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+  See http://www.eda.org/svdb/view.php?id=3313 for more details.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+  See http://www.eda.org/svdb/view.php?id=3770 for more details.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO @ 0: reporter [RNTST] Running test core_irq_test...
+UVM_INFO verif/core/seq/core_seq_lib.sv(267) @ 0: reporter [GEN] hart0 program: 475 instructions at 00000000
+UVM_INFO verif/core/seq/core_seq_lib.sv(281) @ 0: reporter [GEN] ISR: 32 instructions at 00002000
+UVM_INFO verif/core/tests/core_test_lib.sv(49) @ 0: uvm_test_top [CFG] i_wait=10% d_wait=10% irq=1 pc_base=00000000 isr_base=00002000
+UVM_INFO verif/core/env/core_pkg.sv(546) @ 55000: uvm_test_top.env.sb [SB] reset released: ISS synchronised (pc0=00000000 isr=00002000)
+UVM_ERROR verif/core/env/core_pkg.sv(555) @ 715000: uvm_test_top.env.sb [SB_MISMATCH] hart1 PC discontinuity: retired pc 000000c8, ISS expected 00002000 (instruction lost or executed twice/wrongly)
+    retired: #49 h1 pc=000000c8 298cca13 xori x20,x25,664             rd=x20<=00000298 mem=00000298/0000/00000000
+    recent retirements:
+      #42 h0 pc=000000a4 4181dab3 sra x21,x3,x24               rd=x21<=ec745d34 mem=ec745d34/0000/00000000
+      #43 h0 pc=000000a8 16af5c97 auipc x25,0x16af5            rd=x25<=16af50a8 mem=00000000/0000/00000000
+      #44 h0 pc=000000ac 159f9b23 sh x25,342(x31)              rd=x0  00004156 mem=00004156/1100/50a80000
+      #45 h0 pc=000000b0 015cde33 srl x28,x25,x21              rd=x28<=0000016a mem=0000016a/0000/00000000
+      #46 h0 pc=000000b4 068f9c23 sh x8,120(x31)               rd=x0  00004078 mem=00004078/0011/000063f9
+      #47 h0 pc=000000b8 019d7863 bgeu x26,x25,16              rd=x0  000000bc mem=00000001/0000/00000000
+UVM_ERROR verif/core/env/core_pkg.sv(555) @ 785000: uvm_test_top.env.sb [SB_MISMATCH] hart1 x21 = 80580000, expected 00000000
+    retired: #54 h1 pc=000000dc 01301a93 slli x21,x0,19               rd=x21<=80580000 mem=80580000/0000/00000000
+    recent retirements:
+      #47 h0 pc=000000b8 019d7863 bgeu x26,x25,16              rd=x0  000000bc mem=00000001/0000/00000000
+      #49 h1 pc=000000c8 298cca13 xori x20,x25,664             rd=x20<=00000298 mem=00000298/0000/00000000
+      #50 h1 pc=000000cc 154fd403 lhu x8,340(x31)              rd=x8<=0000fa93 mem=00000154/0000/00000000
+      #51 h1 pc=000000d0 358fa003 lw x0,856(x31)               rd=x0<=8f96100b mem=00000358/0000/00000000
+      #52 h1 pc=000000d4 e604100b mac.lda x0,x8,0xe60          rd=x0  00000000 mem=00000000/0000/00000000
+      #53 h1 pc=000000d8 01241bb3 sll x23,x8,x18               rd=x23<=0000fa93 mem=0000fa93/0000/00000000
+UVM_ERROR verif/core/env/core_pkg.sv(555) @ 805000: uvm_test_top.env.sb [SB_MISMATCH] hart1 x6 = 1f2c2016, expected 00000000
+    retired: #55 h1 pc=000000e0 00101313 slli x6,x0,1                 rd=x6<=1f2c2016 mem=1f2c2016/0000/00000000
+    recent retirements:
+      #49 h1 pc=000000c8 298cca13 xori x20,x25,664             rd=x20<=00000298 mem=00000298/0000/00000000
+      #50 h1 pc=000000cc 154fd403 lhu x8,340(x31)              rd=x8<=0000fa93 mem=00000154/0000/00000000
+      #51 h1 pc=000000d0 358fa003 lw x0,856(x31)               rd=x0<=8f96100b mem=00000358/0000/00000000
+      #52 h1 pc=000000d4 e604100b mac.lda x0,x8,0xe60          rd=x0  00000000 mem=00000000/0000/00000000
+      #53 h1 pc=000000d8 01241bb3 sll x23,x8,x18               rd=x23<=0000fa93 mem=0000fa93/0000/00000000
+      #54 h1 pc=000000dc 01301a93 slli x21,x0,19               rd=x21<=80580000 mem=80580000/0000/00000000
+UVM_ERROR verif/core/env/core_pkg.sv(555) @ 845000: uvm_test_top.env.sb [SB_MISMATCH] hart1 x11 = 58000000, expected 00000000
+    retired: #59 h1 pc=000000f0 01b015b3 sll x11,x0,x27               rd=x11<=58000000 mem=58000000/0000/00000000
+    recent retirements:
+      #53 h1 pc=000000d8 01241bb3 sll x23,x8,x18               rd=x23<=0000fa93 mem=0000fa93/0000/00000000
+      #54 h1 pc=000000dc 01301a93 slli x21,x0,19               rd=x21<=80580000 mem=80580000/0000/00000000
+      #55 h1 pc=000000e0 00101313 slli x6,x0,1                 rd=x6<=1f2c2016 mem=1f2c2016/0000/00000000
+      #56 h1 pc=000000e4 148fd603 lhu x12,328(x31)             rd=x12<=000023ab mem=00000148/0000/00000000
+      #57 h1 pc=000000e8 008a9013 slli x0,x21,8                rd=x0<=58000000 mem=58000000/0000/00000000
+      #58 h1 pc=000000ec f0f65d8b mac.stat x27,x12,0xf0f       rd=x27<=00000000 mem=00000000/0000/00000000
+UVM_ERROR verif/core/env/core_pkg.sv(555) @ 865000: uvm_test_top.env.sb [SB_MISMATCH] hart1 x14 = 0000007f, expected 00000000
+    retired: #61 h1 pc=000000f8 00c5a72b vpu.quant x14,x11,x12        rd=x14<=0000007f mem=0000007f/0000/00000000
+    recent retirements:
+      #55 h1 pc=000000e0 00101313 slli x6,x0,1                 rd=x6<=1f2c2016 mem=1f2c2016/0000/00000000
+      #56 h1 pc=000000e4 148fd603 lhu x12,328(x31)             rd=x12<=000023ab mem=00000148/0000/00000000
+      #57 h1 pc=000000e8 008a9013 slli x0,x21,8                rd=x0<=58000000 mem=58000000/0000/00000000
+      #58 h1 pc=000000ec f0f65d8b mac.stat x27,x12,0xf0f       rd=x27<=00000000 mem=00000000/0000/00000000
+      #59 h1 pc=000000f0 01b015b3 sll x11,x0,x27               rd=x11<=58000000 mem=58000000/0000/00000000
+      #60 h1 pc=000000f4 05e9a737 lui x14,0x5e9a               rd=x14<=05e9a000 mem=00000000/0000/00000000
+UVM_ERROR verif/core/env/core_pkg.sv(555) @ 915000: uvm_test_top.env.sb [SB_MISMATCH] hart1 x9 = 00000093, expected 00000000
+    retired: #65 h1 pc=00000108 000244b3 xor x9,x4,x0                 rd=x9<=00000093 mem=00000093/0000/00000000
+    recent retirements:
+      #59 h1 pc=000000f0 01b015b3 sll x11,x0,x27               rd=x11<=58000000 mem=58000000/0000/00000000
+      #60 h1 pc=000000f4 05e9a737 lui x14,0x5e9a               rd=x14<=05e9a000 mem=00000000/0000/00000000
+      #61 h1 pc=000000f8 00c5a72b vpu.quant x14,x11,x12        rd=x14<=0000007f mem=0000007f/0000/00000000
+      #62 h1 pc=000000fc 137fa223 sw x23,292(x31)              rd=x0  00000124 mem=00000124/1111/0000fa93
+      #63 h1 pc=00000100 fff46513 ori x10,x8,-1                rd=x10<=ffffffff mem=ffffffff/0000/00000000
+      #64 h1 pc=00000104 000fd003 lhu x0,0(x31)                rd=x0<=00000093 mem=00000000/0000/00000000
+UVM_ERROR verif/core/env/core_pkg.sv(555) @ 1065000: uvm_test_top.env.sb [SB_MISMATCH] hart1 x22 = 00000093, expected 00000000
+    retired: #80 h1 pc=00000144 00000b13 addi x22,x0,0                rd=x22<=00000093 mem=00000093/0000/00000000
+    recent retirements:
+      #74 h1 pc=0000012c 7c2d8913 addi x18,x27,1986            rd=x18<=90dfa7c2 mem=90dfa7c2/0000/00000000
+      #75 h1 pc=00000130 243de113 ori x2,x27,579               rd=x2<=90dfa243 mem=90dfa243/0000/00000000
+      #76 h1 pc=00000134 f0712a13 slti x20,x2,-249             rd=x20<=00000001 mem=00000001/0000/00000000
+      #77 h1 pc=00000138 3f0fad03 lw x26,1008(x31)             rd=x26<=40cdd213 mem=000003f0/0000/00000000
+      #78 h1 pc=0000013c fcba4a13 xori x20,x20,-53             rd=x20<=ffffffca mem=ffffffca/0000/00000000
+      #79 h1 pc=00000140 000d3893 sltiu x17,x26,0              rd=x17<=00000000 mem=00000000/0000/00000000
+UVM_ERROR verif/core/env/core_pkg.sv(555) @ 1325000: uvm_test_top.env.sb [SB_MISMATCH] hart1 x8 = 00000910, expected 00000000
+    retired: #102 h1 pc=000001a0 91007413 andi x8,x0,-1776             rd=x8<=00000910 mem=00000910/0000/00000000
+    recent retirements:
+      #96 h1 pc=00000188 147fa023 sw x7,320(x31)               rd=x0  00000140 mem=00000140/1111/00000000
+      #97 h1 pc=0000018c 180fa183 lw x3,384(x31)               rd=x3<=013a1713 mem=00000180/0000/00000000
+      #98 h1 pc=00000190 370fd003 lhu x0,880(x31)              rd=x0<=00000f17 mem=00000370/0000/00000000
+      #99 h1 pc=00000194 01cfdd83 lhu x27,28(x31)              rd=x27<=00000293 mem=0000001c/0000/00000000
+      #100 h1 pc=00000198 800c3c93 sltiu x25,x24,-2048          rd=x25<=00000001 mem=00000001/0000/00000000
+      #101 h1 pc=0000019c a690100b mac.lda x0,x0,0xa69          rd=x0  00000000 mem=00000000/0000/00000000
+UVM_ERROR verif/core/env/core_pkg.sv(555) @ 1365000: uvm_test_top.env.sb [SB_MISMATCH] hart1 x27 = 00000910, expected 00000000
+    retired: #105 h1 pc=000001ac fff47d93 andi x27,x8,-1               rd=x27<=00000910 mem=00000910/0000/00000000
+    recent retirements:
+      #99 h1 pc=00000194 01cfdd83 lhu x27,28(x31)              rd=x27<=00000293 mem=0000001c/0000/00000000
+      #100 h1 pc=00000198 800c3c93 sltiu x25,x24,-2048          rd=x25<=00000001 mem=00000001/0000/00000000
+      #101 h1 pc=0000019c a690100b mac.lda x0,x0,0xa69          rd=x0  00000000 mem=00000000/0000/00000000
+      #102 h1 pc=000001a0 91007413 andi x8,x0,-1776             rd=x8<=00000910 mem=00000910/0000/00000000
+      #103 h1 pc=000001a4 01fd9913 slli x18,x27,31              rd=x18<=80000000 mem=80000000/0000/00000000
+      #104 h1 pc=000001a8 30dfc803 lbu x16,781(x31)             rd=x16<=000000aa mem=0000030d/0000/00000000
+UVM_ERROR verif/core/env/core_pkg.sv(555) @ 2325000: uvm_test_top.env.sb [SB_MISMATCH] hart1 x14 = 00000390, expected 00000100
+    retired: #177 h1 pc=000002f0 10000713 addi x14,x0,256              rd=x14<=00000390 mem=00000390/0000/00000000
+    recent retirements:
+      #171 h1 pc=000002d8 0033882b vpu.relu x16,x7,x3           rd=x16<=00000000 mem=00000000/0000/00000000
+      #172 h1 pc=000002dc 41680c33 sub x24,x16,x22              rd=x24<=d3580000 mem=d3580000/0000/00000000
+      #173 h1 pc=000002e0 01881e33 sll x28,x16,x24              rd=x28<=00000000 mem=00000000/0000/00000000
+      #174 h1 pc=000002e4 211f9723 sh x17,526(x31)              rd=x0  0000020e mem=0000020e/1100/00000000
+      #175 h1 pc=000002e8 036f9583 lh x11,54(x31)               rd=x11<=fffff7e5 mem=00000036/0000/00000000
+      #176 h1 pc=000002ec be2c200b mac.cfg x0,x24,0xbe2         rd=x0  00000000 mem=00000000/0000/00000000
+UVM_ERROR verif/core/env/core_pkg.sv(555) @ 2335000: uvm_test_top.env.sb [SB_MISMATCH] hart1 x19 = 00000100, expected 000000c0
+    retired: #178 h1 pc=000002f4 01c719ab vpu.sigm x19,x14,x28         rd=x19<=00000100 mem=00000100/0000/00000000
+    recent retirements:
+      #172 h1 pc=000002dc 41680c33 sub x24,x16,x22              rd=x24<=d3580000 mem=d3580000/0000/00000000
+      #173 h1 pc=000002e0 01881e33 sll x28,x16,x24              rd=x28<=00000000 mem=00000000/0000/00000000
+      #174 h1 pc=000002e4 211f9723 sh x17,526(x31)              rd=x0  0000020e mem=0000020e/1100/00000000
+      #175 h1 pc=000002e8 036f9583 lh x11,54(x31)               rd=x11<=fffff7e5 mem=00000036/0000/00000000
+      #176 h1 pc=000002ec be2c200b mac.cfg x0,x24,0xbe2         rd=x0  00000000 mem=00000000/0000/00000000
+      #177 h1 pc=000002f0 10000713 addi x14,x0,256              rd=x14<=00000390 mem=00000390/0000/00000000
+UVM_ERROR verif/core/env/core_pkg.sv(555) @ 2695000: uvm_test_top.env.sb [SB_MISMATCH] store mask/data 0001/00000090, expected 0001/00000000
+    retired: #206 h1 pc=0000036c 0c0f8823 sb x0,208(x31)               rd=x0  000000d0 mem=000000d0/0001/00000090
+    recent retirements:
+      #200 h1 pc=00000354 127f8203 lb x4,295(x31)               rd=x4<=00000000 mem=00000127/0000/00000000
+      #201 h1 pc=00000358 8f96100b mac.lda x0,x12,0x8f9         rd=x0  00000000 mem=00000000/0000/00000000
+      #202 h1 pc=0000035c 022fd083 lhu x1,34(x31)               rd=x1<=0000fff0 mem=00000022/0000/00000000
+      #203 h1 pc=00000360 017dd493 srli x9,x27,23               rd=x9<=00000000 mem=00000000/0000/00000000
+      #204 h1 pc=00000364 00425d93 srli x27,x4,4                rd=x27<=00000000 mem=00000000/0000/00000000
+      #205 h1 pc=00000368 fff08613 addi x12,x1,-1               rd=x12<=0000ffef mem=0000ffef/0000/00000000
+UVM_ERROR verif/core/env/core_pkg.sv(555) @ 2885000: uvm_test_top.env.sb [SB_MISMATCH] hart1 retired an instruction outside the supported ISA: illegal funct7
+    retired: #219 h1 pc=000003a8 afa948b3 xor x17,x18,x26              rd=x17<=00000000 mem=00000000/0000/00000000
+    recent retirements:
+      #213 h1 pc=00000390 01190633 add x12,x18,x17              rd=x12<=00000000 mem=00000000/0000/00000000
+      #214 h1 pc=00000394 01208c63 beq x1,x18,24                rd=x0  00000398 mem=00000000/0000/00000000
+      #215 h1 pc=00000398 2c8f9c03 lh x24,712(x31)              rd=x24<=ffff9383 mem=000002c8/0000/00000000
+      #216 h1 pc=0000039c 001945b3 xor x11,x18,x1               rd=x11<=0000fff0 mem=0000fff0/0000/00000000
+      #217 h1 pc=000003a0 1ecf83a3 sb x12,487(x31)              rd=x0  000001e7 mem=000001e7/1000/00000000
+      #218 h1 pc=000003a4 40b58d33 sub x26,x11,x11              rd=x26<=00000000 mem=00000000/0000/00000000
+UVM_ERROR verif/core/env/core_pkg.sv(555) @ 2965000: uvm_test_top.env.sb [SB_MISMATCH] hart1 x23 = 4e0c0290, expected 4e0c0000
+    retired: #227 h1 pc=000003c8 000cebb3 or x23,x25,x0                rd=x23<=4e0c0290 mem=4e0c0290/0000/00000000
+    recent retirements:
+      #221 h1 pc=000003b0 800cfa93 andi x21,x25,-2048           rd=x21<=00000000 mem=00000000/0000/00000000
+      #222 h1 pc=000003b4 012c1c93 slli x25,x24,18              rd=x25<=4e0c0000 mem=4e0c0000/0000/00000000
+      #223 h1 pc=000003b8 00ea85b3 add x11,x21,x14              rd=x11<=0000002c mem=0000002c/0000/00000000
+      #224 h1 pc=000003bc fffeb1b7 lui x3,0xfffeb               rd=x3<=fffeb000 mem=00000000/0000/00000000
+      #225 h1 pc=000003c0 aae18193 addi x3,x3,-1362             rd=x3<=fffeaaae mem=fffeaaae/0000/00000000
+      #226 h1 pc=000003c4 01518d2b vpu.relu x26,x3,x21          rd=x26<=00000000 mem=00000000/0000/00000000
+UVM_ERROR verif/core/env/core_pkg.sv(555) @ 3025000: uvm_test_top.env.sb [SB_MISMATCH] store mask/data 0100/00900000, expected 0100/00000000
+    retired: #231 h1 pc=000003dc 137f8323 sb x23,294(x31)              rd=x0  00000126 mem=00000126/0100/00900000
+    recent retirements:
+      #224 h1 pc=000003bc fffeb1b7 lui x3,0xfffeb               rd=x3<=fffeb000 mem=00000000/0000/00000000
+      #225 h1 pc=000003c0 aae18193 addi x3,x3,-1362             rd=x3<=fffeaaae mem=fffeaaae/0000/00000000
+      #226 h1 pc=000003c4 01518d2b vpu.relu x26,x3,x21          rd=x26<=00000000 mem=00000000/0000/00000000
+      #227 h1 pc=000003c8 000cebb3 or x23,x25,x0                rd=x23<=4e0c0290 mem=4e0c0290/0000/00000000
+      #228 h1 pc=000003cc 01add663 bge x27,x26,12               rd=x0  000003d0 mem=00000001/0000/00000000
+      #230 h1 pc=000003d8 39cfa483 lw x9,924(x31)               rd=x9<=001945b3 mem=0000039c/0000/00000000
+UVM_ERROR verif/core/env/core_pkg.sv(555) @ 3435000: uvm_test_top.env.sb [SB_MISMATCH] hart1 x15 = 2ca7ff00, expected ffffff00
+    retired: #264 h1 pc=00000478 f0000793 addi x15,x0,-256             rd=x15<=2ca7ff00 mem=2ca7ff00/0000/00000000
+    recent retirements:
+      #258 h1 pc=00000460 3effcc83 lbu x25,1007(x31)            rd=x25<=0000008a mem=000003ef/0000/00000000
+      #259 h1 pc=00000464 0001f533 and x10,x3,x0                rd=x10<=00000000 mem=00000000/0000/00000000
+      #260 h1 pc=00000468 005bfdb3 and x27,x23,x5               rd=x27<=00000024 mem=00000024/0000/00000000
+      #261 h1 pc=0000046c 046f9203 lh x4,70(x31)                rd=x4<=fffffff0 mem=00000046/0000/00000000
+      #262 h1 pc=00000470 01654033 xor x0,x10,x22               rd=x0<=2ca80000 mem=2ca80000/0000/00000000
+      #263 h1 pc=00000474 37cfd903 lhu x18,892(x31)             rd=x18<=0000ea33 mem=0000037c/0000/00000000
+UVM_ERROR verif/core/env/core_pkg.sv(555) @ 3465000: uvm_test_top.env.sb [SB_MISMATCH] hart1 x1 = 2ca7ff00, expected ffffff00
+    retired: #267 h1 pc=00000484 00c7e0b3 or x1,x15,x12                rd=x1<=2ca7ff00 mem=2ca7ff00/0000/00000000
+    recent retirements:
+      #261 h1 pc=0000046c 046f9203 lh x4,70(x31)                rd=x4<=fffffff0 mem=00000046/0000/00000000
+      #262 h1 pc=00000470 01654033 xor x0,x10,x22               rd=x0<=2ca80000 mem=2ca80000/0000/00000000
+      #263 h1 pc=00000474 37cfd903 lhu x18,892(x31)             rd=x18<=0000ea33 mem=0000037c/0000/00000000
+      #264 h1 pc=00000478 f0000793 addi x15,x0,-256             rd=x15<=2ca7ff00 mem=2ca7ff00/0000/00000000
+      #265 h1 pc=0000047c 0127a02b vpu.quant x0,x15,x18         rd=x0<=ffffff80 mem=ffffff80/0000/00000000
+      #266 h1 pc=00000480 fff94693 xori x13,x18,-1              rd=x13<=ffff15cc mem=ffff15cc/0000/00000000
+UVM_ERROR verif/core/env/core_pkg.sv(555) @ 3915000: uvm_test_top.env.sb [SB_MISMATCH] hart1 x6 = 00000136, expected 00000100
+    retired: #297 h1 pc=00000528 10000313 addi x6,x0,256               rd=x6<=00000136 mem=00000136/0000/00000000
+    recent retirements:
+      #290 h1 pc=000004fc 11062837 lui x16,0x11062              rd=x16<=11062000 mem=00000000/0000/00000000
+      #291 h1 pc=00000500 018004ef jal x9,24                    rd=x9<=00000504 mem=00000000/0000/00000000
+      #293 h1 pc=00000518 af939517 auipc x10,0xaf939            rd=x10<=af939518 mem=00000000/0000/00000000
+      #294 h1 pc=0000051c 0008b6b7 lui x13,0x8b                 rd=x13<=0008b000 mem=00000000/0000/00000000
+      #295 h1 pc=00000520 09e68693 addi x13,x13,158             rd=x13<=0008b09e mem=0008b09e/0000/00000000
+      #296 h1 pc=00000524 00d422ab vpu.quant x5,x8,x13          rd=x5<=00000000 mem=00000000/0000/00000000
+UVM_ERROR verif/core/env/core_pkg.sv(555) @ 4105000: uvm_test_top.env.sb [SB_MISMATCH] hart1 x6 = ffffff36, expected ffffff00
+    retired: #313 h1 pc=00000568 f0000313 addi x6,x0,-256              rd=x6<=ffffff36 mem=ffffff36/0000/00000000
+    recent retirements:
+      #307 h1 pc=00000550 01a05263 bge x0,x26,4                 rd=x0  00000554 mem=00000000/0000/00000000
+      #308 h1 pc=00000554 002d5cb3 srl x25,x26,x2               rd=x25<=00000304 mem=00000304/0000/00000000
+      #309 h1 pc=00000558 00bcac33 slt x24,x25,x11              rd=x24<=00000000 mem=00000000/0000/00000000
+      #310 h1 pc=0000055c 418c5493 srai x9,x24,24               rd=x9<=00000000 mem=00000000/0000/00000000
+      #311 h1 pc=00000560 e2b0300b mac.go x0,x0,0xe2b           rd=x0  00000000 mem=00000000/0000/00000000
+      #312 h1 pc=00000564 008cad2b vpu.quant x26,x25,x8         rd=x26<=00000000 mem=00000000/0000/00000000
+UVM_ERROR verif/core/env/core_pkg.sv(555) @ 4115000: uvm_test_top.env.sb [SB_MISMATCH] hart1 x11 = ffffff36, expected ffffff00
+    retired: #314 h1 pc=0000056c 009335ab vpu.tanh x11,x6,x9           rd=x11<=ffffff36 mem=ffffff36/0000/00000000
+    recent retirements:
+      #308 h1 pc=00000554 002d5cb3 srl x25,x26,x2               rd=x25<=00000304 mem=00000304/0000/00000000
+      #309 h1 pc=00000558 00bcac33 slt x24,x25,x11              rd=x24<=00000000 mem=00000000/0000/00000000
+      #310 h1 pc=0000055c 418c5493 srai x9,x24,24               rd=x9<=00000000 mem=00000000/0000/00000000
+      #311 h1 pc=00000560 e2b0300b mac.go x0,x0,0xe2b           rd=x0  00000000 mem=00000000/0000/00000000
+      #312 h1 pc=00000564 008cad2b vpu.quant x26,x25,x8         rd=x26<=00000000 mem=00000000/0000/00000000
+      #313 h1 pc=00000568 f0000313 addi x6,x0,-256              rd=x6<=ffffff36 mem=ffffff36/0000/00000000
+UVM_FATAL verif/core/env/core_pkg.sv(559) @ 4115000: uvm_test_top.env.sb [SB] 20 mismatches, stopping
+UVM_INFO /nfsTOOLS/synopsys/vcs/X-2025.06-SP1/etc/uvm-1.2/base/uvm_report_server.svh(904) @ 4115000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    6
+UVM_WARNING :    0
+UVM_ERROR :   20
+UVM_FATAL :    1
+** Report counts by id
+[CFG]     1
+[GEN]     2
+[RNTST]     1
+[SB]     2
+[SB_MISMATCH]    20
+[UVM/RELNOTES]     1
+
+$finish called from file "/nfsTOOLS/synopsys/vcs/X-2025.06-SP1/etc/uvm-1.2/base/uvm_root.svh", line 138.
+$finish at simulation time              4115000
+"verif/mac/tb/mac_sva.sv", 67: core_tb_top.dut.u_mac_unit.u_mac_rx_ctrl.u_mac_sva.c_go, 412 attempts, 3 match
+"verif/mac/tb/mac_sva.sv", 69: core_tb_top.dut.u_mac_unit.u_mac_rx_ctrl.u_mac_sva.c_cmd_busy, 412 attempts, 0 match
+"verif/mac/tb/mac_sva.sv", 70: core_tb_top.dut.u_mac_unit.u_mac_rx_ctrl.u_mac_sva.c_stat_busy, 412 attempts, 0 match
+"verif/mac/tb/mac_sva.sv", 68: core_tb_top.dut.u_mac_unit.u_mac_rx_ctrl.u_mac_sva.c_go_b2b, 412 attempts, 0 match
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 4115000 ps
+CPU Time:      0.230 seconds;       Data structure size:   0.4Mb
+Tue Dec  1 23:22:05 2026

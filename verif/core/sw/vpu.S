@@ -1,0 +1,45 @@
+// VPU (custom-1): ReLU, sigmoid / tanh (Q24.8 piecewise linear), quantize
+#include "macros.h"
+#define T1(n, OP, in, exp)  li a0, in; OP(t0, a0); CHECK(n, t0, exp)
+#define TQ(n, in, sh, sc, exp) li a0, in; li a1, (((sh) << 16) | ((sc) & 0xffff)); VPU_QUANT(t0, a0, a1); CHECK(n, t0, exp)
+TEST_BEGIN
+    T1(1,  VPU_RELU, -5, 0)
+    T1(2,  VPU_RELU, 7, 7)
+    T1(3,  VPU_RELU, 0, 0)
+    T1(4,  VPU_RELU, 0x80000000, 0)
+    T1(5,  VPU_RELU, 0x7fffffff, 0x7fffffff)
+    T1(6,  VPU_SIGM, 100, 153)
+    T1(7,  VPU_SIGM, -100, 103)
+    T1(8,  VPU_SIGM, 511, 255)
+    T1(9,  VPU_SIGM, -511, 0)
+    T1(10, VPU_SIGM, 512, 256)
+    T1(11, VPU_SIGM, 600, 256)
+    T1(12, VPU_SIGM, -512, 0)
+    T1(13, VPU_SIGM, 0, 128)
+    T1(14, VPU_TANH, 300, 256)
+    T1(15, VPU_TANH, 256, 256)
+    T1(16, VPU_TANH, -256, -256)
+    T1(17, VPU_TANH, -300, -256)
+    T1(18, VPU_TANH, 100, 100)
+    T1(19, VPU_TANH, -255, -255)
+    TQ(20, 1000, 4, 3, 127)
+    TQ(21, 100, 2, 1, 25)
+    TQ(22, -1000, 4, 3, -128)
+    TQ(23, -50, 1, 2, -50)
+    TQ(24, 7, 0, -2, -14)
+    TQ(25, -123456, 10, -1000, 127)
+    T1(28, VPU_RELU, -256, 0)
+    T1(31, VPU_RELU, -300, 0)
+    TQ(29, -256, 0, 1, -128)
+    TQ(30, -256, 1, -1, 127)
+    // back-to-back: VPU result forwarded into the next VPU op
+    li   a0, -1000
+    VPU_TANH(t0, a0)
+    VPU_RELU(t1, t0)
+    CHECK(26, t1, 0)
+    li   a0, 64
+    VPU_SIGM(t0, a0)
+    VPU_TANH(t1, t0)
+    CHECK(27, t1, 144)
+    j    pass
+TEST_END

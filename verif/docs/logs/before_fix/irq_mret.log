@@ -1,0 +1,218 @@
+Command: /tmp/claude-1032/-home-24bec007-Accel-minor/93e0531f-0512-4bbd-bf98-5ff5763da8e2/scratchpad/orig/r_irq_mret/../simv +UVM_TESTNAME=core_hex_test +HEX=/home/24bec007/Accel/minor/minor_project/verif/sim/hex/irq_mret.hex +IRQ +ntb_random_seed=1 -l /home/24bec007/Accel/minor/minor_project/verif/docs/logs/before_fix/irq_mret.log
+Chronologic VCS simulator copyright 1991-2025
+Contains Synopsys proprietary information.
+Compiler version X-2025.06-SP1_Full64; Runtime version X-2025.06-SP1_Full64;  Dec  1 23:22 2026
+UVM_INFO /nfsTOOLS/synopsys/vcs/X-2025.06-SP1/etc/uvm-1.2/base/uvm_root.svh(407) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2.Synopsys
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+  See http://www.eda.org/svdb/view.php?id=3313 for more details.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+  See http://www.eda.org/svdb/view.php?id=3770 for more details.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO @ 0: reporter [RNTST] Running test core_hex_test...
+UVM_INFO verif/core/env/core_pkg.sv(87) @ 0: reporter [MEM] loaded 56 words from /home/24bec007/Accel/minor/minor_project/verif/sim/hex/irq_mret.hex
+UVM_INFO verif/core/tests/core_test_lib.sv(49) @ 0: uvm_test_top [CFG] i_wait=0% d_wait=0% irq=1 pc_base=00000000 isr_base=00002000
+UVM_INFO verif/core/env/core_pkg.sv(546) @ 55000: uvm_test_top.env.sb [SB] reset released: ISS synchronised (pc0=00000000 isr=00002000)
+UVM_ERROR verif/core/env/core_pkg.sv(555) @ 2355000: uvm_test_top.env.sb [SB_MISMATCH] hart1 x5 = 00002009, expected 00000005
+    retired: #154 h1 pc=00002004 00500293 addi x5,x0,5                 rd=x5<=00002009 mem=00002009/0000/00000000
+    recent retirements:
+      #145 h0 pc=00000020 00042283 lw x5,0(x8)                  rd=x5<=00000000 mem=00004100/0000/00000000
+      #146 h0 pc=00000024 fe92cce3 blt x5,x9,-8                 rd=x0  00000028 mem=00000001/0000/00000000
+      #148 h0 pc=0000001c 00190913 addi x18,x18,1               rd=x18<=00000024 mem=00000024/0000/00000000
+      #149 h0 pc=00000020 00042283 lw x5,0(x8)                  rd=x5<=00000000 mem=00004100/0000/00000000
+      #150 h0 pc=00000024 fe92cce3 blt x5,x9,-8                 rd=x0  00000028 mem=00000001/0000/00000000
+      #152 h1 pc=00002000 0040006f jal x0,4                     rd=x0<=00002004 mem=00000000/0000/00000000
+UVM_ERROR verif/core/env/core_pkg.sv(555) @ 2365000: uvm_test_top.env.sb [SB_MISMATCH] hart1 x6 = 00002009, expected 00000005
+    retired: #155 h1 pc=00002008 00500313 addi x6,x0,5                 rd=x6<=00002009 mem=00002009/0000/00000000
+    recent retirements:
+      #146 h0 pc=00000024 fe92cce3 blt x5,x9,-8                 rd=x0  00000028 mem=00000001/0000/00000000
+      #148 h0 pc=0000001c 00190913 addi x18,x18,1               rd=x18<=00000024 mem=00000024/0000/00000000
+      #149 h0 pc=00000020 00042283 lw x5,0(x8)                  rd=x5<=00000000 mem=00004100/0000/00000000
+      #150 h0 pc=00000024 fe92cce3 blt x5,x9,-8                 rd=x0  00000028 mem=00000001/0000/00000000
+      #152 h1 pc=00002000 0040006f jal x0,4                     rd=x0<=00002004 mem=00000000/0000/00000000
+      #154 h1 pc=00002004 00500293 addi x5,x0,5                 rd=x5<=00002009 mem=00002009/0000/00000000
+UVM_ERROR verif/core/env/core_pkg.sv(555) @ 2385000: uvm_test_top.env.sb [SB_MISMATCH] memory address 00002004, expected 00000000
+    retired: #157 h1 pc=00002010 00002003 lw x0,0(x0)                  rd=x0<=00500293 mem=00002004/0000/00000000
+    recent retirements:
+      #149 h0 pc=00000020 00042283 lw x5,0(x8)                  rd=x5<=00000000 mem=00004100/0000/00000000
+      #150 h0 pc=00000024 fe92cce3 blt x5,x9,-8                 rd=x0  00000028 mem=00000001/0000/00000000
+      #152 h1 pc=00002000 0040006f jal x0,4                     rd=x0<=00002004 mem=00000000/0000/00000000
+      #154 h1 pc=00002004 00500293 addi x5,x0,5                 rd=x5<=00002009 mem=00002009/0000/00000000
+      #155 h1 pc=00002008 00500313 addi x6,x0,5                 rd=x6<=00002009 mem=00002009/0000/00000000
+      #156 h1 pc=0000200c 02629e63 bne x5,x6,60                 rd=x0  00002010 mem=00000000/0000/00000000
+UVM_ERROR verif/core/env/core_pkg.sv(555) @ 2405000: uvm_test_top.env.sb [SB_MISMATCH] hart1 x5 = 00a00526, expected 00000000
+    retired: #158 h1 pc=00002014 000002b3 add x5,x0,x0                 rd=x5<=00a00526 mem=00a00526/0000/00000000
+    recent retirements:
+      #150 h0 pc=00000024 fe92cce3 blt x5,x9,-8                 rd=x0  00000028 mem=00000001/0000/00000000
+      #152 h1 pc=00002000 0040006f jal x0,4                     rd=x0<=00002004 mem=00000000/0000/00000000
+      #154 h1 pc=00002004 00500293 addi x5,x0,5                 rd=x5<=00002009 mem=00002009/0000/00000000
+      #155 h1 pc=00002008 00500313 addi x6,x0,5                 rd=x6<=00002009 mem=00002009/0000/00000000
+      #156 h1 pc=0000200c 02629e63 bne x5,x6,60                 rd=x0  00002010 mem=00000000/0000/00000000
+      #157 h1 pc=00002010 00002003 lw x0,0(x0)                  rd=x0<=00500293 mem=00002004/0000/00000000
+UVM_ERROR verif/core/env/core_pkg.sv(555) @ 2415000: uvm_test_top.env.sb [SB_MISMATCH] hart1 next pc 00002048, expected 0000201c
+    retired: #159 h1 pc=00002018 02029863 bne x5,x0,48                 rd=x0  0000201c mem=00000001/0000/00000000
+    recent retirements:
+      #152 h1 pc=00002000 0040006f jal x0,4                     rd=x0<=00002004 mem=00000000/0000/00000000
+      #154 h1 pc=00002004 00500293 addi x5,x0,5                 rd=x5<=00002009 mem=00002009/0000/00000000
+      #155 h1 pc=00002008 00500313 addi x6,x0,5                 rd=x6<=00002009 mem=00002009/0000/00000000
+      #156 h1 pc=0000200c 02629e63 bne x5,x6,60                 rd=x0  00002010 mem=00000000/0000/00000000
+      #157 h1 pc=00002010 00002003 lw x0,0(x0)                  rd=x0<=00500293 mem=00002004/0000/00000000
+      #158 h1 pc=00002014 000002b3 add x5,x0,x0                 rd=x5<=00a00526 mem=00a00526/0000/00000000
+UVM_ERROR verif/core/env/core_pkg.sv(555) @ 6165000: uvm_test_top.env.sb [SB_MISMATCH] hart1 PC discontinuity: retired pc 00002000, ISS expected 0000201c (instruction lost or executed twice/wrongly)
+    retired: #409 h1 pc=00002000 0040006f jal x0,4                     rd=x0<=00002004 mem=00000000/0000/00000000
+    recent retirements:
+      #401 h0 pc=0000001c 00190913 addi x18,x18,1               rd=x18<=00000061 mem=00000061/0000/00000000
+      #402 h0 pc=00000020 00042283 lw x5,0(x8)                  rd=x5<=00000000 mem=00004100/0000/00000000
+      #403 h0 pc=00000024 fe92cce3 blt x5,x9,-8                 rd=x0  00000028 mem=00000001/0000/00000000
+      #405 h0 pc=0000001c 00190913 addi x18,x18,1               rd=x18<=00000062 mem=00000062/0000/00000000
+      #406 h0 pc=00000020 00042283 lw x5,0(x8)                  rd=x5<=00000000 mem=00004100/0000/00000000
+      #407 h0 pc=00000024 fe92cce3 blt x5,x9,-8                 rd=x0  00000028 mem=00000001/0000/00000000
+UVM_ERROR verif/core/env/core_pkg.sv(555) @ 6195000: uvm_test_top.env.sb [SB_MISMATCH] hart1 x5 = 00002009, expected 00000005
+    retired: #411 h1 pc=00002004 00500293 addi x5,x0,5                 rd=x5<=00002009 mem=00002009/0000/00000000
+    recent retirements:
+      #402 h0 pc=00000020 00042283 lw x5,0(x8)                  rd=x5<=00000000 mem=00004100/0000/00000000
+      #403 h0 pc=00000024 fe92cce3 blt x5,x9,-8                 rd=x0  00000028 mem=00000001/0000/00000000
+      #405 h0 pc=0000001c 00190913 addi x18,x18,1               rd=x18<=00000062 mem=00000062/0000/00000000
+      #406 h0 pc=00000020 00042283 lw x5,0(x8)                  rd=x5<=00000000 mem=00004100/0000/00000000
+      #407 h0 pc=00000024 fe92cce3 blt x5,x9,-8                 rd=x0  00000028 mem=00000001/0000/00000000
+      #409 h1 pc=00002000 0040006f jal x0,4                     rd=x0<=00002004 mem=00000000/0000/00000000
+UVM_ERROR verif/core/env/core_pkg.sv(555) @ 6205000: uvm_test_top.env.sb [SB_MISMATCH] hart1 x6 = 00002009, expected 00000005
+    retired: #412 h1 pc=00002008 00500313 addi x6,x0,5                 rd=x6<=00002009 mem=00002009/0000/00000000
+    recent retirements:
+      #403 h0 pc=00000024 fe92cce3 blt x5,x9,-8                 rd=x0  00000028 mem=00000001/0000/00000000
+      #405 h0 pc=0000001c 00190913 addi x18,x18,1               rd=x18<=00000062 mem=00000062/0000/00000000
+      #406 h0 pc=00000020 00042283 lw x5,0(x8)                  rd=x5<=00000000 mem=00004100/0000/00000000
+      #407 h0 pc=00000024 fe92cce3 blt x5,x9,-8                 rd=x0  00000028 mem=00000001/0000/00000000
+      #409 h1 pc=00002000 0040006f jal x0,4                     rd=x0<=00002004 mem=00000000/0000/00000000
+      #411 h1 pc=00002004 00500293 addi x5,x0,5                 rd=x5<=00002009 mem=00002009/0000/00000000
+UVM_ERROR verif/core/env/core_pkg.sv(555) @ 6225000: uvm_test_top.env.sb [SB_MISMATCH] memory address 00002004, expected 00000000
+    retired: #414 h1 pc=00002010 00002003 lw x0,0(x0)                  rd=x0<=00500293 mem=00002004/0000/00000000
+    recent retirements:
+      #406 h0 pc=00000020 00042283 lw x5,0(x8)                  rd=x5<=00000000 mem=00004100/0000/00000000
+      #407 h0 pc=00000024 fe92cce3 blt x5,x9,-8                 rd=x0  00000028 mem=00000001/0000/00000000
+      #409 h1 pc=00002000 0040006f jal x0,4                     rd=x0<=00002004 mem=00000000/0000/00000000
+      #411 h1 pc=00002004 00500293 addi x5,x0,5                 rd=x5<=00002009 mem=00002009/0000/00000000
+      #412 h1 pc=00002008 00500313 addi x6,x0,5                 rd=x6<=00002009 mem=00002009/0000/00000000
+      #413 h1 pc=0000200c 02629e63 bne x5,x6,60                 rd=x0  00002010 mem=00000000/0000/00000000
+UVM_ERROR verif/core/env/core_pkg.sv(555) @ 6245000: uvm_test_top.env.sb [SB_MISMATCH] hart1 x5 = 00a00526, expected 00000000
+    retired: #415 h1 pc=00002014 000002b3 add x5,x0,x0                 rd=x5<=00a00526 mem=00a00526/0000/00000000
+    recent retirements:
+      #407 h0 pc=00000024 fe92cce3 blt x5,x9,-8                 rd=x0  00000028 mem=00000001/0000/00000000
+      #409 h1 pc=00002000 0040006f jal x0,4                     rd=x0<=00002004 mem=00000000/0000/00000000
+      #411 h1 pc=00002004 00500293 addi x5,x0,5                 rd=x5<=00002009 mem=00002009/0000/00000000
+      #412 h1 pc=00002008 00500313 addi x6,x0,5                 rd=x6<=00002009 mem=00002009/0000/00000000
+      #413 h1 pc=0000200c 02629e63 bne x5,x6,60                 rd=x0  00002010 mem=00000000/0000/00000000
+      #414 h1 pc=00002010 00002003 lw x0,0(x0)                  rd=x0<=00500293 mem=00002004/0000/00000000
+UVM_ERROR verif/core/env/core_pkg.sv(555) @ 6255000: uvm_test_top.env.sb [SB_MISMATCH] hart1 next pc 00002048, expected 0000201c
+    retired: #416 h1 pc=00002018 02029863 bne x5,x0,48                 rd=x0  0000201c mem=00000001/0000/00000000
+    recent retirements:
+      #409 h1 pc=00002000 0040006f jal x0,4                     rd=x0<=00002004 mem=00000000/0000/00000000
+      #411 h1 pc=00002004 00500293 addi x5,x0,5                 rd=x5<=00002009 mem=00002009/0000/00000000
+      #412 h1 pc=00002008 00500313 addi x6,x0,5                 rd=x6<=00002009 mem=00002009/0000/00000000
+      #413 h1 pc=0000200c 02629e63 bne x5,x6,60                 rd=x0  00002010 mem=00000000/0000/00000000
+      #414 h1 pc=00002010 00002003 lw x0,0(x0)                  rd=x0<=00500293 mem=00002004/0000/00000000
+      #415 h1 pc=00002014 000002b3 add x5,x0,x0                 rd=x5<=00a00526 mem=00a00526/0000/00000000
+UVM_ERROR verif/core/env/core_pkg.sv(555) @ 7725000: uvm_test_top.env.sb [SB_MISMATCH] hart1 PC discontinuity: retired pc 0000001c, ISS expected 0000201c (instruction lost or executed twice/wrongly)
+    retired: #514 h1 pc=0000001c 00190913 addi x18,x18,1               rd=x18<=00000001 mem=00000001/0000/00000000
+    recent retirements:
+      #506 h0 pc=0000001c 00190913 addi x18,x18,1               rd=x18<=00000079 mem=00000079/0000/00000000
+      #507 h0 pc=00000020 00042283 lw x5,0(x8)                  rd=x5<=00000000 mem=00004100/0000/00000000
+      #508 h0 pc=00000024 fe92cce3 blt x5,x9,-8                 rd=x0  00000028 mem=00000001/0000/00000000
+      #510 h0 pc=0000001c 00190913 addi x18,x18,1               rd=x18<=0000007a mem=0000007a/0000/00000000
+      #511 h0 pc=00000020 00042283 lw x5,0(x8)                  rd=x5<=00000000 mem=00004100/0000/00000000
+      #512 h0 pc=00000024 fe92cce3 blt x5,x9,-8                 rd=x0  00000028 mem=00000001/0000/00000000
+UVM_ERROR verif/core/env/core_pkg.sv(555) @ 7765000: uvm_test_top.env.sb [SB_MISMATCH] hart1 x3 = 00500294, expected 00000001
+    retired: #517 h1 pc=00000028 00100193 addi x3,x0,1                 rd=x3<=00500294 mem=00500294/0000/00000000
+    recent retirements:
+      #510 h0 pc=0000001c 00190913 addi x18,x18,1               rd=x18<=0000007a mem=0000007a/0000/00000000
+      #511 h0 pc=00000020 00042283 lw x5,0(x8)                  rd=x5<=00000000 mem=00004100/0000/00000000
+      #512 h0 pc=00000024 fe92cce3 blt x5,x9,-8                 rd=x0  00000028 mem=00000001/0000/00000000
+      #514 h1 pc=0000001c 00190913 addi x18,x18,1               rd=x18<=00000001 mem=00000001/0000/00000000
+      #515 h1 pc=00000020 00042283 lw x5,0(x8)                  rd=x5<=00004437 mem=00000000/0000/00000000
+      #516 h1 pc=00000024 fe92cce3 blt x5,x9,-8                 rd=x0  00000028 mem=00000000/0000/00000000
+UVM_ERROR verif/core/env/core_pkg.sv(555) @ 7775000: uvm_test_top.env.sb [SB_MISMATCH] hart1 x31 = 00500296, expected 00000003
+    retired: #518 h1 pc=0000002c 00300f93 addi x31,x0,3                rd=x31<=00500296 mem=00500296/0000/00000000
+    recent retirements:
+      #511 h0 pc=00000020 00042283 lw x5,0(x8)                  rd=x5<=00000000 mem=00004100/0000/00000000
+      #512 h0 pc=00000024 fe92cce3 blt x5,x9,-8                 rd=x0  00000028 mem=00000001/0000/00000000
+      #514 h1 pc=0000001c 00190913 addi x18,x18,1               rd=x18<=00000001 mem=00000001/0000/00000000
+      #515 h1 pc=00000020 00042283 lw x5,0(x8)                  rd=x5<=00004437 mem=00000000/0000/00000000
+      #516 h1 pc=00000024 fe92cce3 blt x5,x9,-8                 rd=x0  00000028 mem=00000000/0000/00000000
+      #517 h1 pc=00000028 00100193 addi x3,x0,1                 rd=x3<=00500294 mem=00500294/0000/00000000
+UVM_ERROR verif/core/env/core_pkg.sv(555) @ 7815000: uvm_test_top.env.sb [SB_MISMATCH] hart1 x3 = 00a00528, expected 00000002
+    retired: #521 h1 pc=0000006c 00119193 slli x3,x3,1                 rd=x3<=00a00528 mem=00a00528/0000/00000000
+    recent retirements:
+      #514 h1 pc=0000001c 00190913 addi x18,x18,1               rd=x18<=00000001 mem=00000001/0000/00000000
+      #515 h1 pc=00000020 00042283 lw x5,0(x8)                  rd=x5<=00004437 mem=00000000/0000/00000000
+      #516 h1 pc=00000024 fe92cce3 blt x5,x9,-8                 rd=x0  00000028 mem=00000000/0000/00000000
+      #517 h1 pc=00000028 00100193 addi x3,x0,1                 rd=x3<=00500294 mem=00500294/0000/00000000
+      #518 h1 pc=0000002c 00300f93 addi x31,x0,3                rd=x31<=00500296 mem=00500296/0000/00000000
+      #519 h1 pc=00000030 03f49e63 bne x9,x31,60                rd=x0  00000034 mem=00000001/0000/00000000
+UVM_ERROR verif/core/env/core_pkg.sv(555) @ 7825000: uvm_test_top.env.sb [SB_MISMATCH] hart1 x3 = 00a00529, expected 00000003
+    retired: #522 h1 pc=00000070 0011e193 ori x3,x3,1                  rd=x3<=00a00529 mem=00a00529/0000/00000000
+    recent retirements:
+      #515 h1 pc=00000020 00042283 lw x5,0(x8)                  rd=x5<=00004437 mem=00000000/0000/00000000
+      #516 h1 pc=00000024 fe92cce3 blt x5,x9,-8                 rd=x0  00000028 mem=00000000/0000/00000000
+      #517 h1 pc=00000028 00100193 addi x3,x0,1                 rd=x3<=00500294 mem=00500294/0000/00000000
+      #518 h1 pc=0000002c 00300f93 addi x31,x0,3                rd=x31<=00500296 mem=00500296/0000/00000000
+      #519 h1 pc=00000030 03f49e63 bne x9,x31,60                rd=x0  00000034 mem=00000001/0000/00000000
+      #521 h1 pc=0000006c 00119193 slli x3,x3,1                 rd=x3<=00a00528 mem=00a00528/0000/00000000
+UVM_INFO verif/core/env/core_pkg.sv(197) @ 7845000: uvm_test_top.env.dmem.mon [TOHOST] program wrote 0x00a00529 to TOHOST
+UVM_ERROR verif/core/env/core_pkg.sv(555) @ 7855000: uvm_test_top.env.sb [SB_MISMATCH] store mask/data 1111/00a00529, expected 1111/00000003
+    retired: #525 h1 pc=0000007c 003f2023 sw x3,0(x30)                 rd=x0  0000fff0 mem=0000fff0/1111/00a00529
+    recent retirements:
+      #518 h1 pc=0000002c 00300f93 addi x31,x0,3                rd=x31<=00500296 mem=00500296/0000/00000000
+      #519 h1 pc=00000030 03f49e63 bne x9,x31,60                rd=x0  00000034 mem=00000001/0000/00000000
+      #521 h1 pc=0000006c 00119193 slli x3,x3,1                 rd=x3<=00a00528 mem=00a00528/0000/00000000
+      #522 h1 pc=00000070 0011e193 ori x3,x3,1                  rd=x3<=00a00529 mem=00a00529/0000/00000000
+      #523 h1 pc=00000074 00010f37 lui x30,0x10                 rd=x30<=00010000 mem=00000000/0000/00000000
+      #524 h1 pc=00000078 ff0f0f13 addi x30,x30,-16             rd=x30<=0000fff0 mem=0000fff0/0000/00000000
+UVM_ERROR verif/core/env/core_pkg.sv(621) @ 8145000: uvm_test_top.env.sb [SB_MEM] memory[0000fff0] = 00a00529, ISS expects 00000003
+UVM_ERROR verif/core/tests/core_test_lib.sv(95) @ 8145000: uvm_test_top [PROGRAM] program reported failure: TOHOST = 0x00a00529 (failing check #5243540)
+UVM_INFO verif/core/env/core_pkg.sv(639) @ 8145000: uvm_test_top.env.sb [SB] retired hart0=373 hart1=35, ISS mismatches=18, resyncs=1
+UVM_INFO verif/core/tests/core_test_lib.sv(103) @ 8145000: uvm_test_top [RESULT] *** TEST FAILED (19 errors) ***
+UVM_INFO /nfsTOOLS/synopsys/vcs/X-2025.06-SP1/etc/uvm-1.2/base/uvm_report_server.svh(904) @ 8145000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    8
+UVM_WARNING :    0
+UVM_ERROR :   19
+UVM_FATAL :    0
+** Report counts by id
+[CFG]     1
+[MEM]     1
+[PROGRAM]     1
+[RESULT]     1
+[RNTST]     1
+[SB]     2
+[SB_MEM]     1
+[SB_MISMATCH]    17
+[TOHOST]     1
+[UVM/RELNOTES]     1
+
+$finish called from file "/nfsTOOLS/synopsys/vcs/X-2025.06-SP1/etc/uvm-1.2/base/uvm_root.svh", line 532.
+$finish at simulation time              8145000
+"verif/mac/tb/mac_sva.sv", 67: core_tb_top.dut.u_mac_unit.u_mac_rx_ctrl.u_mac_sva.c_go, 814 attempts, 0 match
+"verif/mac/tb/mac_sva.sv", 69: core_tb_top.dut.u_mac_unit.u_mac_rx_ctrl.u_mac_sva.c_cmd_busy, 814 attempts, 0 match
+"verif/mac/tb/mac_sva.sv", 70: core_tb_top.dut.u_mac_unit.u_mac_rx_ctrl.u_mac_sva.c_stat_busy, 814 attempts, 0 match
+"verif/mac/tb/mac_sva.sv", 68: core_tb_top.dut.u_mac_unit.u_mac_rx_ctrl.u_mac_sva.c_go_b2b, 814 attempts, 0 match
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 8145000 ps
+CPU Time:      0.230 seconds;       Data structure size:   0.4Mb
+Tue Dec  1 23:22:08 2026

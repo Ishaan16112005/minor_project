@@ -1,0 +1,60 @@
+Command: /tmp/claude-1032/-home-24bec007-Accel-minor/93e0531f-0512-4bbd-bf98-5ff5763da8e2/scratchpad/orig/r_core_rand_test_seed1/../simv +UVM_TESTNAME=core_rand_test +ntb_random_seed=1 -l /home/24bec007/Accel/minor/minor_project/verif/docs/logs/before_fix/core_rand_test_seed1.log
+Chronologic VCS simulator copyright 1991-2025
+Contains Synopsys proprietary information.
+Compiler version X-2025.06-SP1_Full64; Runtime version X-2025.06-SP1_Full64;  Dec  1 23:22 2026
+UVM_INFO /nfsTOOLS/synopsys/vcs/X-2025.06-SP1/etc/uvm-1.2/base/uvm_root.svh(407) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2.Synopsys
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+  See http://www.eda.org/svdb/view.php?id=3313 for more details.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+  See http://www.eda.org/svdb/view.php?id=3770 for more details.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO @ 0: reporter [RNTST] Running test core_rand_test...
+UVM_INFO verif/core/seq/core_seq_lib.sv(267) @ 0: reporter [GEN] hart0 program: 478 instructions at 00000000
+UVM_INFO verif/core/tests/core_test_lib.sv(49) @ 0: uvm_test_top [CFG] i_wait=0% d_wait=0% irq=0 pc_base=00000000 isr_base=00002000
+UVM_INFO verif/core/env/core_pkg.sv(546) @ 55000: uvm_test_top.env.sb [SB] reset released: ISS synchronised (pc0=00000000 isr=00002000)
+UVM_INFO verif/core/env/core_pkg.sv(197) @ 4735000: uvm_test_top.env.dmem.mon [TOHOST] program wrote 0x00000001 to TOHOST
+UVM_INFO verif/core/env/core_pkg.sv(639) @ 5035000: uvm_test_top.env.sb [SB] retired hart0=404 hart1=0, ISS mismatches=0, resyncs=1
+UVM_INFO verif/core/tests/core_test_lib.sv(102) @ 5035000: uvm_test_top [RESULT] *** TEST PASSED ***
+UVM_INFO /nfsTOOLS/synopsys/vcs/X-2025.06-SP1/etc/uvm-1.2/base/uvm_report_server.svh(904) @ 5035000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    8
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[CFG]     1
+[GEN]     1
+[RESULT]     1
+[RNTST]     1
+[SB]     2
+[TOHOST]     1
+[UVM/RELNOTES]     1
+
+$finish called from file "/nfsTOOLS/synopsys/vcs/X-2025.06-SP1/etc/uvm-1.2/base/uvm_root.svh", line 532.
+$finish at simulation time              5035000
+"verif/mac/tb/mac_sva.sv", 67: core_tb_top.dut.u_mac_unit.u_mac_rx_ctrl.u_mac_sva.c_go, 503 attempts, 5 match
+"verif/mac/tb/mac_sva.sv", 69: core_tb_top.dut.u_mac_unit.u_mac_rx_ctrl.u_mac_sva.c_cmd_busy, 503 attempts, 0 match
+"verif/mac/tb/mac_sva.sv", 70: core_tb_top.dut.u_mac_unit.u_mac_rx_ctrl.u_mac_sva.c_stat_busy, 503 attempts, 1 match
+"verif/mac/tb/mac_sva.sv", 68: core_tb_top.dut.u_mac_unit.u_mac_rx_ctrl.u_mac_sva.c_go_b2b, 503 attempts, 0 match
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 5035000 ps
+CPU Time:      0.250 seconds;       Data structure size:   0.4Mb
+Tue Dec  1 23:22:16 2026
