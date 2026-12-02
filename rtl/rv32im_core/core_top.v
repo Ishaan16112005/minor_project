@@ -97,6 +97,8 @@ module core_top (
     wire store_inst;
     wire [31:0] imm_sign_ext;
     wire illegal_instr;
+    wire mret_dec;          // SYSTEM mret decoded in the decode stage
+    wire mret_fire;         // mret actually leaving decode (hart switch)
     
     // Pipeline registers - FD stage
     wire [96:0] fdreg_out;
@@ -136,6 +138,7 @@ module core_top (
     wire [2:0] de_vpu_op;
     wire de_mem_wen;
     wire de_mem_ren;
+    wire ex_hart;           // hart that owns the instruction in execute
     
     // Pipeline registers - EM stage
     wire [143:0] emreg_out;
@@ -188,7 +191,8 @@ module core_top (
     // Hazard unit outputs
     wire [1:0] forward_muxa;
     wire [1:0] forward_muxb;
-    wire flush_fd;
+    wire flush_fd_hz;       // FD flush requested by the hazard unit
+    wire flush_fd;          // FD flush actually applied (hazard unit or mret)
     wire flush_de;
     wire flush_em;
     wire flush_mw;
@@ -246,6 +250,7 @@ module core_top (
         .stall_pc_i(stall_pc),
         .flush_pc_i(flush_pc),
         .pc_src_i(pc_src),
+        .pc_src_hart_i(ex_hart),
         .hart_id_i(hart_id_i),
         .pc_base_adr_i(pc_base_adr_i),
         .isr_base_adr(isr_base_adr_i),
@@ -307,7 +312,7 @@ module core_top (
         .rb_data_b_o(rb_data_b),
         .rb_raddr_a_o(rb_raddr_a),
         .rb_raddr_b_o(rb_raddr_b),
-        .mret_o(mret_o),
+        .mret_o(mret_dec),
         .illegal_instr_o(illegal_instr)
     );
           
@@ -435,6 +440,16 @@ module core_top (
         .mac_busy_i(mac_busy_i)
     );
     
+    // Hart that owns the instruction in execute (registers are {hart, reg})
+    assign ex_hart = de_rb_waddr[5];
+
+    // mret switches back to hart 0 only when it really leaves decode: not while
+    // decode is stalled, not when an older taken branch squashes it, and never
+    // on hart 0 (no-op). The hart-1 instruction fetched behind it is dropped.
+    assign mret_fire = mret_dec & hart_id_fd & ~stall_fd & ~flush_de;
+    assign mret_o    = mret_fire;
+    assign flush_fd  = flush_fd_hz | mret_fire;
+
     // A MAC command is sent exactly once: on the cycle it leaves execute.
     assign mac_cmd_valid_o = ex_mac_cmd_valid & ~stall_em;
 
@@ -541,7 +556,9 @@ module core_top (
         .rb_wen_ex_i(de_reg_wen),
         // Any MAC command except STAT waits in execute while the array is busy
         .mac_stall_i((de_mac_ldw | de_mac_lda | de_mac_cfg | de_mac_go | de_mac_rdr) & mac_busy_i),
-        .jubr_en_i(pc_src),
+        // flush fetch / decode only if they hold the branching hart's instruction
+        .jubr_flush_fd_i(pc_src & (hart_id_i  == ex_hart)),
+        .jubr_flush_de_i(pc_src & (hart_id_fd == ex_hart)),
         .load_inst_i(de_load_inst),
         .invalid_mem_access_i(invalid_mem_access),
         .illegal_instr_i(illegal_instr),
@@ -549,7 +566,7 @@ module core_top (
         .d_ahb_ready_i(d_ahb_ready_i),
         .forward_muxa_o(forward_muxa),
         .forward_muxb_o(forward_muxb),
-        .flush_fd_o(flush_fd),
+        .flush_fd_o(flush_fd_hz),
         .flush_de_o(flush_de),
         .flush_em_o(flush_em),
         .flush_mw_o(flush_mw),

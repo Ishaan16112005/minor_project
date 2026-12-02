@@ -23,8 +23,10 @@
     //ahb ready
     input i_ahb_ready_i,
     input d_ahb_ready_i,
-    // jump and branch signal
-    input jubr_en_i,
+    // taken jump/branch in execute: flush fetch / decode only if they hold
+    // an instruction of the same hart as the branch (see core_top)
+    input jubr_flush_fd_i,
+    input jubr_flush_de_i,
     // load inst
     input load_inst_i, // from mem stage
     // invalid / error
@@ -49,11 +51,11 @@
 always @(*) begin
     forward_muxa_o = 2'b00; 
     
-    if (rb_wen_mem_i && (rb_waddr_mem_i != 6'd0) && (rb_waddr_mem_i == rb_raddr_a_i)) begin
+    if (rb_wen_mem_i && (rb_waddr_mem_i[4:0] != 5'd0) && (rb_waddr_mem_i == rb_raddr_a_i)) begin
         forward_muxa_o = 2'b01;
     end
 
-    else if (rb_wen_wb_i && (rb_waddr_wb_i != 6'd0) && (rb_waddr_wb_i == rb_raddr_a_i)) begin
+    else if (rb_wen_wb_i && (rb_waddr_wb_i[4:0] != 5'd0) && (rb_waddr_wb_i == rb_raddr_a_i)) begin
         forward_muxa_o = 2'b10;
     end
 end
@@ -61,10 +63,10 @@ end
 always @(*) begin
     forward_muxb_o = 2'b00; 
     
-    if (rb_wen_mem_i && (rb_waddr_mem_i != 6'd0) && (rb_waddr_mem_i == rb_raddr_b_i)) begin
+    if (rb_wen_mem_i && (rb_waddr_mem_i[4:0] != 5'd0) && (rb_waddr_mem_i == rb_raddr_b_i)) begin
         forward_muxb_o = 2'b01;
     end
-    else if (rb_wen_wb_i && (rb_waddr_wb_i != 6'd0) && (rb_waddr_wb_i == rb_raddr_b_i)) begin
+    else if (rb_wen_wb_i && (rb_waddr_wb_i[4:0] != 5'd0) && (rb_waddr_wb_i == rb_raddr_b_i)) begin
         forward_muxb_o = 2'b10;
     end
 end
@@ -90,13 +92,15 @@ always @(*)begin
             stall_em_o = 1'b1;
             stall_mw_o = 1'b1;
         end else begin
-            if (load_inst_i && rb_wen_ex_i && (rb_waddr_ex_i != 6'd0) && ((rb_waddr_ex_i == rb_raddr_dec_a_i) || (rb_waddr_ex_i == rb_raddr_dec_b_i))) begin
+            if (load_inst_i && rb_wen_ex_i && (rb_waddr_ex_i[4:0] != 5'd0) && ((rb_waddr_ex_i == rb_raddr_dec_a_i) || (rb_waddr_ex_i == rb_raddr_dec_b_i))) begin
                 stall_pc_o = 1'b1;
                 stall_fd_o = 1'b1;
                 flush_de_o = 1'b1;
             end
-            if (jubr_en_i) begin
+            if (jubr_flush_fd_i) begin
                 flush_fd_o = 1'b1;
+            end
+            if (jubr_flush_de_i) begin
                 flush_de_o = 1'b1;
             end
         end

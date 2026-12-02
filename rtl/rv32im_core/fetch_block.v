@@ -8,6 +8,7 @@ module fetch_block (
     input wire stall_pc_i ,
     input wire flush_pc_i ,
     input wire pc_src_i ,
+    input wire pc_src_hart_i ,      // hart of the jump/branch in execute
     //input hart 
     input wire hart_id_i,
     //input isr
@@ -49,7 +50,9 @@ pc #(
 )   u_pc_hart_1(
     .clk_i(clk_i),
     .pc_next_i(pc_next_1),
-    .stall_pc_i(stall_pc_i),
+    // Hart 1's PC is reloaded with isr_base every cycle hart 0 runs. That reload
+    // must not be blocked by a hart-0 stall, or hart 1 can resume at a stale PC.
+    .stall_pc_i(stall_pc_i & hart_id_i),
     .flush_pc_i(flush_pc_i),
     .isr_base_adr(isr_base_adr),
     .pc_o(pc_curr_hart_1)
@@ -62,11 +65,16 @@ pc_mux u_pc_hart_mux(
     .pc_out_o(pc_curr)
 );
 
+// A taken jump/branch redirects the fetching hart only if it belongs to it.
+// Instructions of the other hart can still be in flight after a hart switch.
+wire redirect_own   = pc_src_i & (pc_src_hart_i == hart_id_i);
+wire redirect_hart0 = pc_src_i & ~pc_src_hart_i;
+
 // pc mux
 pc_mux u_pc_src_mux(
     .pc_s1_i(pc_plus4),
     .pc_s2_i(pc_uimm_i),
-    .pc_src_i(pc_src_i),
+    .pc_src_i(redirect_own),
     .pc_out_o(pc_next)
 );
 
@@ -76,10 +84,16 @@ always @(*) begin
     case (hart_id_i)
         1'b0: begin
             pc_next_0 = pc_next ;
-            pc_next_1 = isr_base_adr ; // Continuously track the dynamic ISR base address while asleep
+            // Continuously track the ISR base address while asleep. A hart-1
+            // branch resolving after mret is dropped: hart 1 always restarts here.
+            pc_next_1 = isr_base_adr ;
         end
         1'b1: begin
             pc_next_1 = pc_next ;
+            // A hart-0 branch resolving after the switch updates hart 0's saved PC
+            if (redirect_hart0) begin
+                pc_next_0 = pc_uimm_i ;
+            end
         end
         default: begin
             pc_next_0 = pc_curr_hart_0 ;

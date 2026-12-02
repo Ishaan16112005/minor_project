@@ -18,11 +18,12 @@ module regfile (
 
 reg [31:0] register_array [0:63];
 
-assign data_a_o = (addr_a_i == 6'd0) ? 32'd0 : register_array[addr_a_i];
-assign data_b_o = (addr_b_i == 6'd0) ? 32'd0 : register_array[addr_b_i]; 
+// x0 is hardwired per hart: hart 1's x0 is address 32, so only bits [4:0] matter
+assign data_a_o = (addr_a_i[4:0] == 5'd0) ? 32'd0 : register_array[addr_a_i];
+assign data_b_o = (addr_b_i[4:0] == 5'd0) ? 32'd0 : register_array[addr_b_i]; 
 
 always @(negedge clk_i ) begin
-    if (reg_wen_i == 1'b1 && addr_d_i != 6'd0) begin
+    if (reg_wen_i == 1'b1 && addr_d_i[4:0] != 5'd0) begin
         register_array[addr_d_i] <= data_d_i;
     end 
 end

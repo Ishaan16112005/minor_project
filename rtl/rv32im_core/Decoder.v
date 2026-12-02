@@ -221,8 +221,10 @@ module decoder (
                         memtoreg_o = 2'b11;
                         pc_addsrc_o = 2'b01;
                     end
-                    5'b11100: begin
-                        if (|instr[31:7]) begin
+                    5'b11100: begin // SYSTEM
+                        // Only the exact mret encoding ends an ISR. ebreak, ecall,
+                        // CSR ops, ... are illegal, i.e. no-ops (no trap support).
+                        if (instr == 32'h3020_0073) begin
                             mret_o = 1'b1;
                         end else begin
                             illegal_instr_o = 1'b1;
